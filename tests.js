@@ -51,7 +51,7 @@ function barChart(o) {
 function pies(o) {
   var s = '';
   o.series.forEach(function (r, k) {
-    var cx = 165 + k * 310, cy = 185, a = -Math.PI / 2, R = 108;
+    var cx = o.series.length === 1 ? 320 : 165 + k * 310, cy = 185, a = -Math.PI / 2, R = 108;
     s += txt(cx, 26, r[0], 'text-anchor="middle" font-weight="bold" font-size="16"');
     r[1].forEach(function (v, i) {
       var b = a + v / 100 * 2 * Math.PI, m = (a + b) / 2;
@@ -141,6 +141,14 @@ var power = { title: 'Electricity generation by source, 2000 and 2020', cats: ['
 var bikes = [['City', 'Year opened', 'Docking stations', 'Bicycles', 'Trips per day', 'Average trip (minutes)'],
   ['City A', '2007', '1,200', '14,500', '85,000', '17'], ['City B', '2010', '780', '11,000', '31,000', '21'], ['City C', '2013', '610', '10,200', '62,000', '14'], ['City D', '2018', '150', '1,800', '3,600', '28']];
 
+var visitors = { title: 'Visitors to a city museum, 2005 to 2025', unit: 'Visitors (thousands)', max: 500, step: 100, cats: ['2005', '2010', '2015', '2020', '2025'],
+  series: [['Visitors (thousands)', [210, 260, 340, 180, 420]]] };
+var origin = { title: 'Where visitors came from in 2025', cats: ['Same city', 'Rest of country', 'Europe', 'Asia', 'Elsewhere'],
+  series: [['Where visitors came from, 2025', [35, 25, 22, 12, 6]]] };
+var museumRows = [['Measure', 'Value']].concat(visitors.cats.map(function (c, i) { return ['Visitors in ' + c + ' (thousands)', visitors.series[0][1][i]]; }),
+  origin.cats.map(function (c, i) { return ['From ' + c.toLowerCase() + ', 2025 (%)', origin.series[0][1][i]]; }));
+
+// Add new mocks at the end of this list. The home page shows the newest first.
 var MOCKS = [
   { id: 'm1',
     t1: { kind: 'Line graph', prompt: 'The graph below shows the main source of news for adults in one country between 2000 and 2020.', ask: SUMMARISE, figure: lineChart(news), rows: rowsOf(news),
@@ -173,5 +181,10 @@ var MOCKS = [
     t1: { kind: 'Table', prompt: 'The table below gives information about bicycle-sharing schemes in four cities.', ask: SUMMARISE, figure: tableHTML(bikes), rows: bikes, isTable: true,
       points: ['Overview: the oldest scheme, City A, was the largest and busiest; the newest, City D, was the smallest.', 'City A led on stations (1,200), bicycles (14,500) and daily trips (85,000).', 'City C had fewer bicycles than City B but twice as many daily trips (62,000 against 31,000).', 'City D had the fewest trips (3,600) but the longest average trip (28 minutes).', 'City C had the shortest average trip, at 14 minutes.'] },
     t2: { kind: 'Opinion', topic: 'Some people say that the best way to reduce traffic in cities is to make public transport free.', ask: 'To what extent do you agree or disagree?',
-      points: ['You address “the best way” by comparing free transport with at least one alternative.', 'Your position is clear and consistent.', 'You consider how free transport would be paid for, or whether price is the real barrier.', 'Each main idea has an explanation and a specific example.'] } }
+      points: ['You address “the best way” by comparing free transport with at least one alternative.', 'Your position is clear and consistent.', 'You consider how free transport would be paid for, or whether price is the real barrier.', 'Each main idea has an explanation and a specific example.'] } },
+  { id: 'm7',
+    t1: { kind: 'Mixed charts', prompt: 'The bar chart below shows the number of visitors to a city museum between 2005 and 2025, and the pie chart shows where visitors came from in 2025.', ask: SUMMARISE, figure: '<div class="stack">' + barChart(visitors) + pies(origin) + '</div>', rows: museumRows,
+      points: ['Overview: visitor numbers doubled despite a sharp fall in 2020, and most visitors in 2025 were from within the country.', 'Visitors rose from 210,000 in 2005 to 340,000 in 2015.', 'The figure nearly halved to 180,000 in 2020, then reached a high of 420,000 in 2025.', 'The same city (35%) and the rest of the country (25%) together made up 60%.', 'Europe (22%) supplied almost twice the share of Asia (12%).', 'Both charts are covered, each with its own figures.'] },
+    t2: { kind: 'Positive or negative development', topic: 'More and more people are buying goods online rather than in local shops.', ask: 'Is this a positive or a negative development?',
+      points: ['You say clearly whether it is positive or negative and keep that view.', 'You compare online buying with local shops, not just describe online buying.', 'You consider effects on more than one group, such as buyers, shop workers or towns.', 'Each main idea has an explanation and a specific example.'] } }
 ];

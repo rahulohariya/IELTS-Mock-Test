@@ -44,7 +44,7 @@
     var past = load('history', []), done = {};
     past.forEach(function (h) { done[h.mock] = true; });
     show('<main class="page"><h1>Academic Writing mocks</h1><p class="soft">Two tasks, 60 minutes, one clock that does not pause. Write at least 150 words for Task 1 and 250 for Task 2.</p>' +
-      '<h2>Choose a mock</h2><ul class="rows">' + allMocks().map(function (m) {
+      '<h2>Choose a mock</h2><ul class="rows">' + allMocks().reverse().map(function (m) {
         return '<li><div class="grow"><b>' + m.title + (done[m.id] ? ' (taken)' : '') + '</b><span class="soft">' +
           [m.t1 && 'Task 1: ' + m.t1.kind, m.t2 && 'Task 2: ' + m.t2.kind].filter(Boolean).join(' · ') + '</span></div><div class="actions">' +
           (m.t1 ? '<button data-go="t1" data-id="' + m.id + '">Task 1 only</button>' : '') + (m.t2 ? '<button data-go="t2" data-id="' + m.id + '">Task 2 only</button>' : '') +

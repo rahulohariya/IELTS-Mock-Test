@@ -2,7 +2,7 @@
 
 A practice portal that works like the computer-delivered IELTS Academic Writing test.
 
-- Six full mocks, or Task 1 and Task 2 on their own
+- Full mocks covering every Task 1 and Task 2 question type, or Task 1 and Task 2 on their own
 - One 60-minute clock that cannot be paused, with automatic submission
 - Question and answer side by side, live word count, highlighting and notes
 - Review page with a checklist and self-rating
